@@ -13,13 +13,15 @@
 <body class="position_1" >
 
     <div class="position">
-   <div class="border">
+   <div class="border" >
      <div class="login_page">login</div>
     
-    <div class="user"><input placeholder="Username" type="text " class="input_user" id="user_name" required> <i class="fa-solid fa-user users"></i></div>
+    <form id="Form">
+        <div class="user"><input placeholder="Username" type="text" class="input_user" id="user_name"  required> <i class="fa-solid fa-user users"></i></div>
     
-    <div class="pass"><input placeholder="Password" type="password" class="input_user1" id="password"><i class="fa-solid fa-lock passwo"></i>
+    <div class="pass"><input placeholder="Password" type="password" class="input_user1" id="password" ><i   class="fa-solid fa-lock passwo" id="passwordtogle" ></i>
     </div>
+    </form>
     <div class="posi">
         <div>
             <input type="checkbox" class="checkbox" ><span class="save">remmebre me </span>
@@ -27,19 +29,39 @@
         <div class="save where">
             <a href="#" class="forget_password">forget password ?</a>
         </div>
+        
     </div>
   
     <div class="position_btn">
-        <div class="btn" type="submit"><a href="#" class="btn_lien">login</a></div>
+        <div class="btn" type="submit"  onclick="sendForm()"><a href="#" class="btn_lien">login</a></div>
     </div>
     <div class="acconte"> didnt have a acount <a href="#" class="acconte_lein">creat one </a></div>
    
+<script>
 
+    const password = document.getElementById("password");
+    const icon = document.getElementById("passwordtogle");
+   
+    icon.onclick = () => {
+        if (password.type === "password") {
+            password.type = "text";
+            icon.classList.remove("fa-lock");
+            icon.classList.add("fa-eye");
+        } else {
+            password.type = "password";
+            icon.classList.remove("fa-eye");
+            icon.classList.add("fa-lock");
+        }
+    };
+    function sendForm(){
+        document.getElementById("Form").submit();
+    }
+
+
+</script>
 
 </div>
 </div>
-
-
 
 
 
@@ -53,4 +75,5 @@
 
 
 </body>
+
 </html>
